@@ -19,7 +19,7 @@ int Gx = 0, Gy = 0;
 struct kord
 {
     double x, y;
-}; 
+};
 kord mi(kord q1, kord q2, kord q3, kord q4) {
     if (q1.x > q2.x)q1.x = q2.x;
     if (q3.x > q4.x)q3.x = q4.x;
@@ -38,12 +38,12 @@ kord ma(kord q1, kord q2, kord q3, kord q4) {
     if (q1.y < q3.y)q1.y = q3.y;
     return q1;
 }
-kord & operator += (kord &a, kord &b) {
+kord& operator += (kord& a, kord& b) {
     a.x += b.x;
     a.y += b.y;
     return a;
 }
-kord & operator-= (kord &a, kord &b) {
+kord& operator-= (kord& a, kord& b) {
     a.x -= b.x;
     a.y -= b.y;
     return a;
@@ -82,14 +82,14 @@ void kadd(vector<vector<rgb>>& bm, string fn) {
         }
     }
     if (w) {
-        
-       
-        f.open(fn,ios::binary|ios::app);
+
+
+        f.open(fn, ios::binary | ios::app);
 
         f << "FRAME\n";
         for (int iy = 0; iy < Gy; iy++) {
             for (int ix = 0; ix < Gx; ix++) {
-                f << unsigned char(0.299 * bm[iy][ix].m[0] + 0.587 * bm[iy][ix].m[1] +0.114 * bm[iy][ix].m[2]);
+                f << unsigned char(0.299 * bm[iy][ix].m[0] + 0.587 * bm[iy][ix].m[1] + 0.114 * bm[iy][ix].m[2]);
             }
         }
         for (int iy = 0; iy < Gy; iy++) {
@@ -107,16 +107,16 @@ void kadd(vector<vector<rgb>>& bm, string fn) {
         f.close();
     }
     else {
-        if (_OUTT) cout << "errrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr";
+        if (_OUTT) if (_OUTT) cout << "errrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr";
     }
-    
 
 
 
-    
 
 
-    
+
+
+
 
 
 }
@@ -177,7 +177,7 @@ void of_jpg(vector<vector<rgb>>& bm, string fn, bool pr) {
     Gdiplus::GdiplusShutdown(gdiplusToken);
 }
 
-void of(vector<vector<rgb>> &bm,  string fn,bool pr) {
+void of(vector<vector<rgb>>& bm, string fn, bool pr) {
     ifstream ff;
     ff.open(fn, std::ios::binary);
 
@@ -208,7 +208,7 @@ void of(vector<vector<rgb>> &bm,  string fn,bool pr) {
         k |= unsigned char(s[i]) << r;
     }
 
-    //if (_OUTT) cout << gx << ' ' << gy << " " << k<< endl;
+    //if (_OUTT) if (_OUTT) cout << gx << ' ' << gy << " " << k<< endl;
     ff.close();
     ifstream f;
     f.open(fn, std::ios::binary);
@@ -216,11 +216,11 @@ void of(vector<vector<rgb>> &bm,  string fn,bool pr) {
     int yy = 0;
     bm.resize(gy);
     for (int y = 0; y < gy; y++) {
-        bm[gy-y-1].resize(gx);
+        bm[gy - y - 1].resize(gx);
         for (int x = 0; x < gx; x++) {
             char cl[3];
             f.read(cl, 3);
-            
+
             //txSetPixel(10+x, 10+gy - y - 1, RGB(unsigned char(cl[2]), unsigned char(cl[1]), unsigned char(cl[0])));
             bm[gy - y - 1][x].m[0] = unsigned char(cl[2]);
             bm[gy - y - 1][x].m[1] = unsigned char(cl[1]);
@@ -233,24 +233,50 @@ void of(vector<vector<rgb>> &bm,  string fn,bool pr) {
                 }
             }
         }
-        f.read(s, gx%4);
+        f.read(s, gx % 4);
     }
 
-    
+
     f.close();
 
 
 }
+void square(vector<vector<rgb>>& bm) {
 
 
-void obr(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, int x1 , int y1,int x2,int y2,int lx,int ly,double rasm=0) {
-    
-    out.resize(ly,vector<rgb>(lx,fon));
-    double yp = double(y2 - y1+1) / ly;
-    double xp = double(x2 - x1+1) / lx;
-    if (_OUTT) cout << yp << ' ' << xp<<endl;
-    if (_OUTT) cout << y2 - y1+1 << ' ' << x2 - x1+1 << endl;
-    if (_OUTT) cout << ly << ' ' << lx << endl;
+    int l = bm.size() > bm[0].size() ? bm.size() : bm[0].size();
+    int m = bm.size() + bm[0].size() - l;
+    int ot = (l - m) / 2;
+    rgb fof = { 0,0,255,1 };
+    vector<vector<rgb>> a(l, vector<rgb>(l, fof));
+    if (bm.size() < l) {
+        for (int y = 0; y < bm.size(); y++) {
+            for (int x = 0; x < bm[0].size(); x++) {
+                a[ot + y][x] = bm[y][x];
+                a[ot + y][x].p = 0;
+            }
+        }
+    }
+    else {
+        for (int y = 0; y < bm.size(); y++) {
+            for (int x = 0; x < bm[0].size(); x++) {
+                a[y][ot + x] = bm[y][x];
+                a[y][ot + x].p = 0;
+            }
+        }
+    }
+    bm = a;
+
+}
+
+void obr(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, int x1, int y1, int x2, int y2, int lx, int ly, double rasm = 0) {
+
+    out.resize(ly, vector<rgb>(lx, fon));
+    double yp = double(y2 - y1 + 1) / ly;
+    double xp = double(x2 - x1 + 1) / lx;
+    if (_OUTT) if (_OUTT) cout << yp << ' ' << xp << endl;
+    if (_OUTT) if (_OUTT) cout << y2 - y1 + 1 << ' ' << x2 - x1 + 1 << endl;
+    if (_OUTT) if (_OUTT) cout << ly << ' ' << lx << endl;
     for (int y = 0; y < ly; y++) {
         double yn = y1 + yp * y;
         double ye = yn + yp;
@@ -274,20 +300,20 @@ void obr(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, int x1 , int y1,int
             if (xe > inn[0].size()) {
                 xe = inn[0].size();
             }
-            //if (_OUTT) cout <<y<<'f'<<x<< yn << ' ' << ye << ' ' << xn << ' ' << xe << endl;
+            //if (_OUTT) if (_OUTT) cout <<y<<'f'<<x<< yn << ' ' << ye << ' ' << xn << ' ' << xe << endl;
             //txSetPixel(10 + x, 10 + y, RGB(inn[y][x].m[0], inn[y][x].m[1], inn[y][x].m[2]));
             ///
-            double sum = 0,rg[3] = { 0,0,0 };
+            double sum = 0, rg[3] = { 0,0,0 };
 
             for (int yy = yn; yy < ye; yy++) {
                 double k = 1;
-                if (yy<yn) {
+                if (yy < yn) {
                     k *= 1 - (yn - yy);
                 }
-                if (int(ye)==yy) {
-                    k *= ye-yy;
+                if (int(ye) == yy) {
+                    k *= ye - yy;
                 }
-                //if (_OUTT) cout << "yyyyyyyy" << k << endl;
+                //if (_OUTT) if (_OUTT) cout << "yyyyyyyy" << k << endl;
                 for (int xx = xn; xx < xe; xx++) {
                     double k2 = k;
                     if (xx < xn) {
@@ -297,23 +323,23 @@ void obr(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, int x1 , int y1,int
                         k2 *= xe - xx;
                     }
                     if (inn[yy][xx].p == 0) {
-                        rg[0] += inn[yy][xx].m[0]*k2;
+                        rg[0] += inn[yy][xx].m[0] * k2;
                         rg[1] += inn[yy][xx].m[1] * k2;
                         rg[2] += inn[yy][xx].m[2] * k2;
                         sum += k2;
                     }
 
 
-                    //if (_OUTT) cout << "xxxxxxxxx" << k2 << endl;
-                    //if (_OUTT) cout<<"ppppp" << yy << ' ' << xx <<' '<<k2*k << endl;
-                    
+                    //if (_OUTT) if (_OUTT) cout << "xxxxxxxxx" << k2 << endl;
+                    //if (_OUTT) if (_OUTT) cout<<"ppppp" << yy << ' ' << xx <<' '<<k2*k << endl;
+
                 }
 
 
             }
             if (sum > 0.00001) {
                 out[y][x].p = 0;
-                out[y][x].m[0] = rg[0]/sum;
+                out[y][x].m[0] = rg[0] / sum;
                 out[y][x].m[1] = rg[1] / sum;
                 out[y][x].m[2] = rg[2] / sum;
             }
@@ -330,7 +356,7 @@ void obr(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, int x1 , int y1,int
             //{
             //    txSetPixel(400 + x, 100 + y, RGB(out[y][x].m[0], out[y][x].m[1], out[y][x].m[2]));
             //}
-            //if (_OUTT) cout << x << ' ' << y << ' ' << sum << endl;
+            //if (_OUTT) if (_OUTT) cout << x << ' ' << y << ' ' << sum << endl;
 
 
         }
@@ -346,12 +372,12 @@ kord newpos(kord p, double angle) {
 }
 
 void dpow(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, double pw, double rasm = 0) {
-    
+
 
     pw *= 3.14159265358979323846 / 180.0;
 
     int in_h = inn.size();
-    int in_w = inn.size();
+    int in_w = inn[0].size();
     kord mid = { in_w / 2.0, in_h / 2.0 };
 
     kord c1 = newpos({ -mid.x, -mid.y }, pw);
@@ -365,7 +391,7 @@ void dpow(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, double pw, double 
     int out_w = ceil(max_x * 2.0) + 2 * rasm;
     int out_h = ceil(max_y * 2.0) + 2 * rasm;
 
-    rgb fon = {128,128,128,0};
+    rgb fon = { 128,128,128,1 };
     out.assign(out_h, vector<rgb>(out_w, fon));
 
     kord mid2 = { out_w / 2.0, out_h / 2.0 };
@@ -397,23 +423,29 @@ void dpow(vector<vector<rgb>>& inn, vector<vector<rgb>>& out, double pw, double 
                         dx * dy * p22.m[c];
                     out[y][x].m[c] = static_cast<unsigned char>(round(val));
                 }
-                //out[y][x].p = 1; 
+                if (p11.p || p21.p || p12.p || p22.p) {
+                    out[y][x].p = 1;
+                }
+                else {
+                    out[y][x].p = 0;
+                }
             }
             else if (round(src_x) >= 0 && round(src_x) < in_w && round(src_y) >= 0 && round(src_y) < in_h) {
                 out[y][x] = inn[round(src_y)][round(src_x)];
-                //out[y][x].p = 1;
+                //out[y][x].p = 0;
             }
+
         }
     }
 }
-void li(vector<vector<rgb>>& bm, double l,bool no_limit = 0) {
-    if (no_limit ==0 && l < 0) l = 0;
+void li(vector<vector<rgb>>& bm, double l, bool no_limit = 0) {
+    if (no_limit == 0 && l < 0) l = 0;
     if (l > 1) {
         for (int y = 0; y < bm.size(); y++) {
             for (int x = 0; x < bm[y].size(); x++) {
-                for(int i = 0;i<3;i++)
+                for (int i = 0; i < 3; i++)
                 {
-                    bm[y][x].m[i] = 255 - (255 - bm[y][x].m[i]) / l;
+                    if (!bm[y][x].p)bm[y][x].m[i] = 255 - (255 - bm[y][x].m[i]) / l;
                 }
             }
         }
@@ -423,7 +455,7 @@ void li(vector<vector<rgb>>& bm, double l,bool no_limit = 0) {
             for (int x = 0; x < bm[y].size(); x++) {
                 for (int i = 0; i < 3; i++)
                 {
-                    bm[y][x].m[i] = bm[y][x].m[i] * l;
+                    if (!bm[y][x].p)bm[y][x].m[i] = bm[y][x].m[i] * l;
                 }
             }
         }
@@ -434,7 +466,7 @@ void ofo(vector<vector<rgb>>& bm, string fn) {
 
     int GGy = bm.size();
     int GGx = bm[0].size();
-    int pad = (4 - (GGx * 3) % 4) % 4; 
+    int pad = (4 - (GGx * 3) % 4) % 4;
     int dataSize = (GGx * 3 + pad) * GGy;
     int fileSize = 54 + dataSize;
 
@@ -477,9 +509,9 @@ void ofo(vector<vector<rgb>>& bm, string fn) {
     for (int y = GGy - 1; y >= 0; y--) {
         for (int x = 0; x < GGx; x++) {
             char cl[3];
-            cl[0] = bm[y][x].m[2]; 
-            cl[1] = bm[y][x].m[1]; 
-            cl[2] = bm[y][x].m[0]; 
+            cl[0] = bm[y][x].m[2];
+            cl[1] = bm[y][x].m[1];
+            cl[2] = bm[y][x].m[0];
             f.write(cl, 3);
         }
         if (pad > 0) {
@@ -491,18 +523,61 @@ void ofo(vector<vector<rgb>>& bm, string fn) {
 }
 vector<string> get_files(string folder_path) {
     vector<string> files;
-    
+
     for (const auto& entry : fs::directory_iterator(folder_path)) {
 
         files.push_back(entry.path().stem().filename().string());
-        
+
     }
-    
+
     return files;
 }
-
-
-
+kord lv(vector<vector<rgb>>& m) {
+    int x = 0, y = 0;
+    for (y; y < m.size(); y++) {
+        for (int ix = 0; ix < m[0].size(); ix++) {
+            if (!m[y][ix].p) {
+                for (x; x < m[0].size(); x++) {
+                    for (int iy = y; iy < m.size(); iy++) {
+                        if (!m[iy][x].p) {
+                            if (_OUTT) cout << int(m[iy][x].m[0]) << ' ' << int(m[iy][x].m[1]) << ' ' << int(m[iy][x].m[2]) << ' ' << endl;
+                            kord k = { x,y };
+                            return k;
+                        }
+                    }
+                }
+                kord k = { m[0].size() - 1,y };
+                return k;
+            }
+        }
+    }
+    kord k = { m[0].size() - 1,m.size() - 1 };
+    if (_OUTT) cout << 1455;
+    return k;
+}
+kord pn(vector<vector<rgb>>& m) {
+    int x = m[0].size() - 1, y = m.size() - 1;
+    for (y; y >= 0; y--) {
+        for (int ix = 0; ix < m[0].size(); ix++) {
+            if (!m[y][ix].p) {
+                for (x; x >= 0; x--) {
+                    for (int iy = y; iy >= 0; iy--) {
+                        if (!m[iy][x].p) {
+                            if (_OUTT) cout << int(m[iy][x].m[0]) << ' ' << int(m[iy][x].m[1]) << ' ' << int(m[iy][x].m[2]) << ' ' << endl;
+                            kord k = { x,y };
+                            return k;
+                        }
+                    }
+                }
+                kord k = { 0,y };
+                return k;
+            }
+        }
+    }
+    kord k = { 0,0 };
+    if (_OUTT) cout << 1455;
+    return k;
+}
 
 int main()
 {
@@ -512,10 +587,10 @@ int main()
 
     vector<vector<rgb>> m, m2, m3, m4, m5, sr, pp, pp2, ttt, cpp;
 
-    string folder = "dataset\\raw";
+    //string folder = "dataset\\raw";
     string folder_out = "dataset\\raw50\\";
     //vector<string> fb = get_files(folder);
-    
+
 
 
     map<string, map<string, vector<string>>> dt;
@@ -525,7 +600,7 @@ int main()
     getline(inn, s);
     for (int ii = 2; ii <= 10016; ii++) {
         getline(inn, s);
-        //cout << endl << s << endl << endl;
+        //if (_OUTT) cout << endl << s << endl << endl;
         aaa.clear();
         aaa.str(s);
         string s1[3];
@@ -534,80 +609,141 @@ int main()
 
         }
 
-        if (ii % 100 == 0)cout << ii / 100 << endl;
+        if (ii % 100 == 0)if (_OUTT) cout << ii / 100 << endl;
         dt[s1[2]][s1[0]].push_back(s1[1]);
-        //cout << s1[2] << endl;
+        //if (_OUTT) cout << s1[2] << endl;
     }
     inn.close();
-    cout << 123456<<endl;
+    if (_OUTT) cout << 123456 << endl;
 
     for (auto it = dt.begin(); it != dt.end(); it++) {
         int i50 = 50;
-        //cout << it->first << endl;
-        for (auto ham = it->second.begin(); ham != it->second.end() && i50>0; ham++) {
+        //if (_OUTT) cout << it->first << endl;
+
+        vector<string> vv = get_files(folder_out + it->first);
+
+        for (string ham : vv) {
+            if (_OUTT) cout << ham << endl;
             //int id = rand() % ham->second.size();
             int id = 0;
-            cout << 50 - i50 << ' ' << ham->second[id] + ' '<< folder_out + it->first + '\\' + ham->second[id] + ".jpg" << endl;
-            of_jpg(m, (folder + '\\' + ham->second[id] + ".jpg"), 0);
-            ofo(m, folder_out + it->first + '\\' + ham->second[id] + ".bmp");
+            cout << 50 - i50 << ' ' << folder_out + it->first + '\\' + ham + ".bmp" << endl;
+            of(m, (folder_out + it->first + '\\' + ham + ".bmp"), 0);
+            //ofo(m, folder_out + it->first + '\\' + ham->second[id] + ".bmp");
+            if (_OUTT) cout << m.size() << ' ' << m[0].size() << endl;
+            square(m);
+            //int x = m[0].size(), y = m.size();
+
 
             vector<int>d = { 0,20,90,108,180,196,270,284 };
             vector<float>dd = { 0.5,1,1.5 };
-            for (float q1 : dd) {
-                m2 = m;
-                li(m2, q1);
-                for (int q2 : d) {
-                    dpow(m2, m3, q2, 0);
-                    obr(m3, pp, 0, 0, m3[0].size(), m3.size(), 224, 224, 0);
-                    s = char('0' + int(q1)); s+= char('0' + int(q1 * 10) % 10); s += '_'; s += char('0' + q2 / 100 % 10); s += char('0' + q2 / 10 % 10); s += char('0' + q2 % 10);
-                    ofo(pp, "dataset\\data2\\" + it->first + '\\' + ham->second[id]+"_"+s + ".bmp");
-                }
-            }
 
+            //pri(m);
+            //string nm = "www.y4m";
+            //prh(224, 224, 10, nm);
+
+            for (float q1 : dd) {
+                m3 = m;
+                li(m3, q1);
+
+                for (int q2 : d) {
+
+
+
+                    m2 = m3;
+                    dpow(m3, m2, q2, 0);
+
+                    for (int iy = 0; iy < m2.size(); iy++) {
+                        for (int ix = 0; ix < m2[0].size(); ix++) {
+                            if (m2[iy][ix].p) {
+                                m2[iy][ix].m[0] = 0;
+                                m2[iy][ix].m[1] = 255;
+                                m2[iy][ix].m[2] = 0;
+
+                            }
+                        }
+                    }
+
+
+
+
+                    kord ll = lv(m2), lp = pn(m2);;
+                    ///pri(m3);
+                    //if (_OUTT) cout << endl << 'l' << ll.x << ' ' << ll.y << 'p';
+                    //if (_OUTT) cout << lp.x << ' ' << lp.y << endl;
+
+                    int t1 = min({ ll.x,ll.y });
+                    int t2 = max({ lp.x,lp.y });
+
+
+
+
+
+
+                    obr(m2, pp, t1, t1, t2, t2, 224, 224, 0);
+                    s = char('0' + int(q1)); s += char('0' + int(q1 * 10) % 10); s += '_'; s += char('0' + q2 / 100 % 10); s += char('0' + q2 / 10 % 10); s += char('0' + q2 % 10);
+                    //pri(pp);
+                    //kadd(pp, nm);
+                    //kadd(pp, nm);
+                    //kadd(pp, nm);
+                    //kadd(pp, nm);
+                    //kadd(pp, nm);
+
+                    //pri(pp);
+
+
+
+
+                    ofo(pp, "dataset\\data2\\" + it->first + '\\' + ham + "_" + s + ".bmp");
+
+                }
+
+            }
             i50--;
-            
+
+
+
         }
     }
-     
-     
-   
+
+
+
     //dataset\raw50\vasc\ISIC_0031217.jpg
     /*fs::current_path("dataset\\raw50");
     vector<string> gg = get_files(".");
     map<string, vector<string>> dt;
-    cout << gg.size()<< endl;
+    if (_OUTT) cout << gg.size()<< endl;
     for (int i =0; i < gg.size(); i++) {
         dt[gg[i]] = get_files(gg[i]);
     }
     fs::current_path("..");
-    for (int i = 0; i < gg.size(); i++) {        
+    for (int i = 0; i < gg.size(); i++) {
         for (int it = 0; it < dt[gg[i]].size(); it++) {
-            
+
             of()
 
 
 
-        }  
+        }
     }*/
 
 
-    cout << 199996 << endl;
+    if (_OUTT) cout << 199996 << endl;
     /*for (auto it = dt.begin(); it != dt.end(); it++) {
-        cout << it->first << endl;
+        if (_OUTT) cout << it->first << endl;
         int i50 = 50;
         for (auto ham = it->second.begin(); ham != it->second.end() && i50 > 0; ham++) {
-            cout << '\t' << ham->first << endl;
+            if (_OUTT) cout << '\t' << ham->first << endl;
             for (int n = 0; n < ham->second.size(); n++) {
-                cout << '\t' << '\t' << ham->second[n] << endl;
+                if (_OUTT) cout << '\t' << '\t' << ham->second[n] << endl;
             }
-            
+
 
         }
     }*/
 
-    
 
-    //cout << 888499;
+
+    //if (_OUTT) cout << 888499;
     //of(m, "212.bmp", 0);
     //of_jpg(m2, "ISIC_0024402.jpg", 0);
 
@@ -626,11 +762,11 @@ int main()
     //    kadd(pp, name);
     //    ofo(pp, "data2/www.bmp");
 
-    //    cout << i / 360 / 1 << endl;
+    //    if (_OUTT) cout << i / 360 / 1 << endl;
     //}
 
-    //if (_OUTT) cout << endl << m4.size() << ' ';
-    //if (_OUTT) cout << endl << m3.size() << ' ';
+    //if (_OUTT) if (_OUTT) cout << endl << m4.size() << ' ';
+    //if (_OUTT) if (_OUTT) cout << endl << m3.size() << ' ';
 
 }
 

@@ -275,7 +275,24 @@ ServiceFabricBackup/
 *- [Bb]ackup ([0-9]).rdl
 *- [Bb]ackup ([0-9][0-9]).rdl
 
-dataset/raw/
+dataset/raw/*
+!dataset/raw/.gitkeep
+
+
+ConsoleApplication6/dataset/data2/vasc/*
+!ConsoleApplication6/dataset/data2/vasc/.gitkeep
+ConsoleApplication6/dataset/data2/mel/*
+!ConsoleApplication6/dataset/data2/mel/.gitkeep
+ConsoleApplication6/dataset/data2/df/*
+!ConsoleApplication6/dataset/data2/df/.gitkeep
+ConsoleApplication6/dataset/data2/bkl/*
+!ConsoleApplication6/dataset/data2/bkl/.gitkeep
+ConsoleApplication6/dataset/data2/bcc/*
+!ConsoleApplication6/dataset/data2/bcc/.gitkeep
+ConsoleApplication6/dataset/data2/akiec/*
+!ConsoleApplication6/dataset/data2/akiec/.gitkeep
+
+
 *.y4m
 # Microsoft Fakes
 FakesAssemblies/
