@@ -24,6 +24,7 @@
 
 #include <filesystem>
 #include <sstream>
+#include <algorithm>
 
 
 
@@ -617,17 +618,17 @@ kord lv(vector<vector<rgb>>& m) {
                     for (int iy = y; iy < m.size(); iy++) {
                         if (!m[iy][x].p) {
                             if (_OUTT) cout << int(m[iy][x].m[0]) << ' ' << int(m[iy][x].m[1]) << ' ' << int(m[iy][x].m[2]) << ' ' << endl;
-                            kord k = { x,y };
+                            kord k = { (double)x, (double)y };
                             return k;
                         }
                     }
                 }
-                kord k = { m[0].size() - 1,y };
+                kord k = { (double)(m[0].size() - 1),(double)y };
                 return k;
             }
         }
     }
-    kord k = { m[0].size() - 1,m.size() - 1 };
+    kord k = { (double)(m[0].size() - 1),(double)(m.size() - 1) };
     if (_OUTT) cout << 1455;
     return k;
 }
@@ -640,17 +641,17 @@ kord pn(vector<vector<rgb>>& m) {
                     for (int iy = y; iy >= 0; iy--) {
                         if (!m[iy][x].p) {
                             if (_OUTT) cout << int(m[iy][x].m[0]) << ' ' << int(m[iy][x].m[1]) << ' ' << int(m[iy][x].m[2]) << ' ' << endl;
-                            kord k = { x,y };
+                            kord k = { (double)x, (double)y };
                             return k;
                         }
                     }
                 }
-                kord k = { 0,y };
+                kord k = { 0.0,(double)y };
                 return k;
             }
         }
     }
-    kord k = { 0,0 };
+    kord k = { 0.0,0.0 };
     if (_OUTT) cout << 1455;
     return k;
 }
