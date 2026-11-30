@@ -107,17 +107,17 @@ void kadd(vector<vector<rgb>>& bm, string fn) {
         f << "FRAME\n";
         for (int iy = 0; iy < Gy; iy++) {
             for (int ix = 0; ix < Gx; ix++) {
-                f << unsigned char(0.299 * bm[iy][ix].m[0] + 0.587 * bm[iy][ix].m[1] + 0.114 * bm[iy][ix].m[2]);
+                f << (unsigned char)(0.299 * bm[iy][ix].m[0] + 0.587 * bm[iy][ix].m[1] + 0.114 * bm[iy][ix].m[2]);
             }
         }
         for (int iy = 0; iy < Gy; iy++) {
             for (int ix = 0; ix < Gx; ix++) {
-                f << unsigned char(-0.1687 * bm[iy][ix].m[0] - 0.3313 * bm[iy][ix].m[1] + 0.5 * bm[iy][ix].m[2] + 128);
+                f << (unsigned char)(-0.1687 * bm[iy][ix].m[0] - 0.3313 * bm[iy][ix].m[1] + 0.5 * bm[iy][ix].m[2] + 128);
             }
         }
         for (int iy = 0; iy < Gy; iy++) {
             for (int ix = 0; ix < Gx; ix++) {
-                f << unsigned char(0.5 * bm[iy][ix].m[0] - 0.4187 * bm[iy][ix].m[1] - 0.0813 * bm[iy][ix].m[2] + 128);
+                f << (unsigned char)(0.5 * bm[iy][ix].m[0] - 0.4187 * bm[iy][ix].m[1] - 0.0813 * bm[iy][ix].m[2] + 128);
             }
         }
 
@@ -167,18 +167,8 @@ void pri(std::vector<std::vector<rgb>>& bm) {
     out.close();
 #endif
 }
-void priproz(vector<vector<rgb>>& bm) {
-    for (int y = 0; y < bm.size(); y++) {
-        for (int x = 0; x < bm[y].size(); x++) {
-            if (bm[y][x].p) {
-                txSetPixel(10 + x, 10 + y, RGB(0, 0, 0));
-            }
-            else {
-                txSetPixel(10 + x, 10 + y, RGB(bm[y][x].m[0], bm[y][x].m[1], bm[y][x].m[2]));
-            }
-        }
-    }
-}
+
+
 void of_jpg(vector<vector<rgb>>& bm, string fn, bool pr) {
 #ifdef _WIN32
     Gdiplus::GdiplusStartupInput gdiplusStartupInput;
@@ -268,30 +258,30 @@ void of(vector<vector<rgb>>& bm, string fn, bool pr) {
     ff.open(fn, std::ios::binary);
 
     rgb q0;
-    unsigned __int16 type = 0, m, k = 0;
-    unsigned __int32 size = 0, sdvg = 0, gx = 0, gy = 0;
+    uint16_t type = 0, m, k = 0;
+    uint32_t size = 0, sdvg = 0, gx = 0, gy = 0;
     char s[120];
     ff.read(s, 54);
 
 
     for (int i = 0; i < 2; i++) {
         type <<= 8;
-        type |= unsigned char(s[i]);
+        type |= (unsigned char)(s[i]);
     }
     for (int i = 2, r = 0; i < 6; i++, r += 8) {
-        size |= unsigned char(s[i]) << r;
+        size |= (unsigned char)(s[i]) << r;
     }
     for (int i = 0x12, r = 0; i < 0x16; i++, r += 8) {
-        gx |= unsigned char(s[i]) << r;
+        gx |= (unsigned char)(s[i]) << r;
     }
     for (int i = 0x16, r = 0; i < 0x16 + 4; i++, r += 8) {
-        gy |= unsigned char(s[i]) << r;
+        gy |= (unsigned char)(s[i]) << r;
     }
     for (int i = 0xa, r = 0; i < 0xa + 4; i++, r += 8) {
-        sdvg |= unsigned char(s[i]) << r;
+        sdvg |= (unsigned char)(s[i]) << r;
     }
     for (int i = 0xa, r = 0; i < 0xa + 2; i++, r += 8) {
-        k |= unsigned char(s[i]) << r;
+        k |= (unsigned char)(s[i]) << r;
     }
 
     //if (_OUTT) if (_OUTT) cout << gx << ' ' << gy << " " << k<< endl;
@@ -307,10 +297,10 @@ void of(vector<vector<rgb>>& bm, string fn, bool pr) {
             char cl[3];
             f.read(cl, 3);
 
-            //txSetPixel(10+x, 10+gy - y - 1, RGB(unsigned char(cl[2]), unsigned char(cl[1]), unsigned char(cl[0])));
-            bm[gy - y - 1][x].m[0] = unsigned char(cl[2]);
-            bm[gy - y - 1][x].m[1] = unsigned char(cl[1]);
-            bm[gy - y - 1][x].m[2] = unsigned char(cl[0]);
+            //txSetPixel(10+x, 10+gy - y - 1, RGB((unsigned char)(cl[2]), (unsigned char)(cl[1]), (unsigned char)(cl[0])));
+            bm[gy - y - 1][x].m[0] = (unsigned char)(cl[2]);
+            bm[gy - y - 1][x].m[1] = (unsigned char)(cl[1]);
+            bm[gy - y - 1][x].m[2] = (unsigned char)(cl[0]);
             if (pr)
             {
                 if (abs(bm[gy - y - 1][x].m[0] - fon.m[0]) + abs(bm[gy - y - 1][x].m[1] - fon.m[1]) + abs(bm[gy - y - 1][x].m[2] - fon.m[2]) < 50)
