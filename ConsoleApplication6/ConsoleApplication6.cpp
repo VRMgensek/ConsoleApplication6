@@ -8,7 +8,8 @@
 #else
 #define PATH_SEP "/"
 #define PATH_SEP_CHAR '/'
-#include <opencv2/opencv.hpp>
+#include <cstdio>
+#include <jpeglib.h>
 #endif
 #include<string>
 #include<vector>
@@ -215,32 +216,49 @@ void of_jpg(vector<vector<rgb>>& bm, string fn, bool pr) {
     delete bmp;
     Gdiplus::GdiplusShutdown(gdiplusToken);
 #else
-    // Читаем картинку через OpenCV в Linux (Google Colab)
-    cv::Mat img = cv::imread(fn, cv::IMREAD_COLOR);
-    if (!img.empty()) {
-        int gx = img.cols;
-        int gy = img.rows;
+    FILE* infile = fopen(fn.c_str(), "rb");
+    if (!infile) return;
 
-        bm.clear();
-        bm.resize(gy);
-        for (int y = 0; y < gy; y++) {
-            bm[y].resize(gx);
-            for (int x = 0; x < gx; x++) {
-                // Важно: OpenCV хранит цвета в порядке BGR, поэтому переводим в RGB
-                cv::Vec3b pixel = img.at<cv::Vec3b>(y, x);
-                bm[y][x].m = pixel; // R
-                bm[y][x].m = pixel; // G
-                bm[y][x].m = pixel; // B
-                bm[y][x].p = 0;
+    struct jpeg_decompress_struct cinfo;
+    struct jpeg_error_mgr jerr;
 
-                if (pr) {
-                    if (abs(bm[y][x].m - fon.m) + abs(bm[y][x].m - fon.m) + abs(bm[y][x].m - fon.m) < 50) {
-                        bm[y][x].p = 1;
-                    }
+    cinfo.err = jpeg_std_error(&jerr);
+    jpeg_create_decompress(&cinfo);
+    jpeg_stdio_src(&cinfo, infile);
+    jpeg_read_header(&cinfo, TRUE);
+    cinfo.out_color_space = JCS_RGB; // Принудительно читаем в формате RGB
+    jpeg_start_decompress(&cinfo);
+
+    int gx = cinfo.output_width;
+    int gy = cinfo.output_height;
+    int row_stride = gx * 3;
+
+    bm.clear();
+    bm.resize(gy);
+
+    vector<unsigned char> row_buffer(row_stride);
+    unsigned char* row_ptr = row_buffer.data();
+
+    for (int y = 0; y < gy; y++) {
+        jpeg_read_scanlines(&cinfo, &row_ptr, 1);
+        bm[y].resize(gx);
+        for (int x = 0; x < gx; x++) {
+            bm[y][x].m[0] = row_buffer[x * 3 + 0]; // R
+            bm[y][x].m[1] = row_buffer[x * 3 + 1]; // G
+            bm[y][x].m[2] = row_buffer[x * 3 + 2]; // B
+            bm[y][x].p = 0;
+
+            if (pr) {
+                if (abs(bm[y][x].m[0] - fon.m[0]) + abs(bm[y][x].m[1] - fon.m[1]) + abs(bm[y][x].m[2] - fon.m[2]) < 50) {
+                    bm[y][x].p = 1;
                 }
             }
         }
     }
+
+    jpeg_finish_decompress(&cinfo);
+    jpeg_destroy_decompress(&cinfo);
+    fclose(infile);
 #endif
 }
 
