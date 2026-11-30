@@ -1,17 +1,15 @@
 ﻿#ifdef _WIN32
 #define PATH_SEP "\\"
 #define PATH_SEP_CHAR '\\'
+#include "TXLib.h"
 #include <windows.h>
 #include <gdiplus.h>
 #pragma comment(lib, "gdiplus.lib")
-#include "TXLib.h"
 #else
 #define PATH_SEP "/"
 #define PATH_SEP_CHAR '/'
 #include <opencv2/opencv.hpp>
 #endif
-
-
 #include<string>
 #include<vector>
 #include<fstream>
