@@ -166,6 +166,7 @@ void pri(std::vector<std::vector<rgb>>& bm) {
         }
     }
     out.close();
+    std::cout << "SHOW_IMG" << std::endl;
 #endif
 }
 
@@ -658,9 +659,10 @@ kord pn(vector<vector<rgb>>& m) {
 
 int main()
 {
-    #ifdef _WIN32
+    cout << 333333;
+#ifdef _WIN32
     txCreateWindow(1500, 900);
-    #endif
+#endif
 
 
     vector<vector<rgb>> m, m2, m3, m4, m5, sr, pp, pp2, ttt, cpp;
@@ -716,7 +718,7 @@ int main()
             vector<int>d = { 0,20,90,108,180,196,270,284 };
             vector<float>dd = { 0.5,1,1.5 };
 
-            //pri(m);
+
             //string nm = "www.y4m";
             //prh(224, 224, 10, nm);
 
@@ -759,6 +761,7 @@ int main()
 
 
                     obr(m2, pp, t1, t1, t2, t2, 224, 224, 0);
+
                     s = char('0' + int(q1)); s += char('0' + int(q1 * 10) % 10); s += '_'; s += char('0' + q2 / 100 % 10); s += char('0' + q2 / 10 % 10); s += char('0' + q2 % 10);
                     //pri(pp);
                     //kadd(pp, nm);
@@ -772,7 +775,7 @@ int main()
 
 
                     pri(pp);
-                    ofo(pp, "dataset" PATH_SEP "data2" + PATH_SEP_CHAR  + it->first + PATH_SEP_CHAR + ham + "_" + s + ".bmp");
+                    ofo(pp, "dataset" PATH_SEP "data2" + PATH_SEP_CHAR + it->first + PATH_SEP_CHAR + ham + "_" + s + ".bmp");
 
                 }
 
