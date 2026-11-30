@@ -1,4 +1,11 @@
-﻿#include "TXLib.h"
+﻿#ifdef _WIN32
+#define PATH_SEP "\\"
+#define PATH_SEP_CHAR '\\'
+#include "TXLib.h"
+#else
+#define PATH_SEP "/"
+#define PATH_SEP_CHAR '/'
+#endif
 #include<string>
 #include<vector>
 #include<fstream>
@@ -13,13 +20,8 @@
 #include <filesystem>
 #include <sstream>
 
-#ifdef _WIN32
-#define PATH_SEP "\\"
-#define PATH_SEP_CHAR '\\'
-#else
-#define PATH_SEP "/"
-#define PATH_SEP_CHAR '/'
-#endif
+
+
 
 
 //#include <opencv.hpp>
@@ -130,12 +132,34 @@ void kadd(vector<vector<rgb>>& bm, string fn) {
 
 
 }
-void pri(vector<vector<rgb>>& bm) {
+void pri(std::vector<std::vector<rgb>>& bm) {
+#ifdef _WIN32
+    // Локально на Windows рисуем в окне TXLib
     for (int y = 0; y < bm.size(); y++) {
         for (int x = 0; x < bm[y].size(); x++) {
             txSetPixel(10 + x, 10 + y, RGB(bm[y][x].m[0], bm[y][x].m[1], bm[y][x].m[2]));
         }
     }
+#else
+    // В Google Colab (Linux) сохраняем матрицу пикселей в файл output.ppm
+    if (bm.empty() || bm[0].empty()) return;
+    int height = bm.size();
+    int width = bm[0].size();
+
+    std::ofstream out("output.ppm", std::ios::binary);
+    out << "P6\n" << width << " " << height << "\n255\n";
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            unsigned char r = static_cast<unsigned char>(bm[y][x].m[0]);
+            unsigned char g = static_cast<unsigned char>(bm[y][x].m[1]);
+            unsigned char b = static_cast<unsigned char>(bm[y][x].m[2]);
+            out.write(reinterpret_cast<char*>(&r), 1);
+            out.write(reinterpret_cast<char*>(&g), 1);
+            out.write(reinterpret_cast<char*>(&b), 1);
+        }
+    }
+    out.close();
+#endif
 }
 void priproz(vector<vector<rgb>>& bm) {
     for (int y = 0; y < bm.size(); y++) {
@@ -591,9 +615,10 @@ kord pn(vector<vector<rgb>>& m) {
 
 int main()
 {
-
-
+    #ifdef _WIN32
     txCreateWindow(1500, 900);
+    #endif
+
 
     vector<vector<rgb>> m, m2, m3, m4, m5, sr, pp, pp2, ttt, cpp;
 
@@ -703,7 +728,7 @@ int main()
 
 
 
-
+                    pri(pp);
                     ofo(pp, "dataset" PATH_SEP "data2" + PATH_SEP_CHAR  + it->first + PATH_SEP_CHAR + ham + "_" + s + ".bmp");
 
                 }
