@@ -12,6 +12,16 @@
 #pragma comment(lib, "gdiplus.lib")
 #include <filesystem>
 #include <sstream>
+
+#ifdef _WIN32
+#define PATH_SEP "\\"
+#define PATH_SEP_CHAR '\\'
+#else
+#define PATH_SEP "/"
+#define PATH_SEP_CHAR '/'
+#endif
+
+
 //#include <opencv.hpp>
 using namespace std;
 namespace fs = std::filesystem;
@@ -588,13 +598,14 @@ int main()
     vector<vector<rgb>> m, m2, m3, m4, m5, sr, pp, pp2, ttt, cpp;
 
     //string folder = "dataset\\raw";
-    string folder_out = "dataset\\raw50\\";
+    string folder_out = "dataset" PATH_SEP "raw50" PATH_SEP;
+
     //vector<string> fb = get_files(folder);
 
 
 
     map<string, map<string, vector<string>>> dt;
-    ifstream inn("dataset\\HAM10000_metadata.csv");
+    ifstream inn("dataset" PATH_SEP "HAM10000_metadata.csv");
     string s;
     stringstream aaa;
     getline(inn, s);
@@ -626,8 +637,8 @@ int main()
             if (_OUTT) cout << ham << endl;
             //int id = rand() % ham->second.size();
             int id = 0;
-            cout << 50 - i50 << ' ' << folder_out + it->first + '\\' + ham + ".bmp" << endl;
-            of(m, (folder_out + it->first + '\\' + ham + ".bmp"), 0);
+            cout << 50 - i50 << ' ' << folder_out + it->first + PATH_SEP_CHAR + ham + ".bmp" << endl;
+            of(m, (folder_out + it->first + PATH_SEP_CHAR + ham + ".bmp"), 0);
             //ofo(m, folder_out + it->first + '\\' + ham->second[id] + ".bmp");
             if (_OUTT) cout << m.size() << ' ' << m[0].size() << endl;
             square(m);
@@ -693,7 +704,7 @@ int main()
 
 
 
-                    ofo(pp, "dataset\\data2\\" + it->first + '\\' + ham + "_" + s + ".bmp");
+                    ofo(pp, "dataset" PATH_SEP "data2" + PATH_SEP_CHAR  + it->first + PATH_SEP_CHAR + ham + "_" + s + ".bmp");
 
                 }
 

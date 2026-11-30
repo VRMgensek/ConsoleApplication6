@@ -275,8 +275,8 @@ ServiceFabricBackup/
 *- [Bb]ackup ([0-9]).rdl
 *- [Bb]ackup ([0-9][0-9]).rdl
 
-dataset/raw/*
-!dataset/raw/.gitkeep
+ConsoleApplication6/dataset/raw/*
+!ConsoleApplication6/dataset/raw/.gitkeep
 
 
 ConsoleApplication6/dataset/data2/vasc/*
