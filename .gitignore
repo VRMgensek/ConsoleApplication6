@@ -292,7 +292,8 @@ ConsoleApplication6/dataset/data2/bcc/*
 ConsoleApplication6/dataset/data2/akiec/*
 !ConsoleApplication6/dataset/data2/akiec/.gitkeep
 
-
+*.bmp
+*.jpg
 *.y4m
 # Microsoft Fakes
 FakesAssemblies/
