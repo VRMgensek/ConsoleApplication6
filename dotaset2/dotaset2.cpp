@@ -70,10 +70,10 @@ int main()
             ppp(id);
             
             if (rand() % 3 && i/ it->second.first==0) {
-                f << 4 << ' ' << u->first + ".jpg "<<id+".bmp " << ' ' << "384 456\n";
+                f << it->first << ' ' << u->second[rand()%u->second.size()] + ".jpg " << id + ".bmp " << "0 2 384 456\n";
             }
             else {
-                f << 6 << ' ' << u->first + ".jpg " <<id + ".bmp " << "384 456 " << (rand() % 10001) / 10000.0 + 0.5 << ' ' << (rand() % 4) * 90 + (rand() % 10001) / 10000.0*40 + 340 << endl;
+                f  << it->first << ' ' << u->second[rand() % u->second.size()] + ".jpg " <<id + ".bmp 1 "  << (rand() % 10001) / 10000.0 + 0.5 << ' ' << (rand() % 4) * 90 + (rand() % 10001) / 10000.0*40 + 340 <<" 2 384 456 "<< endl;
             }
             au++;
             au %= 2;

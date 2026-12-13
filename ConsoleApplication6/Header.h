@@ -26,8 +26,8 @@
 #include <filesystem>
 #include <sstream>
 #include <algorithm>
-
-
+#include "..\metaread.h"
+#include <stdexcept>
 
 
 
@@ -36,10 +36,13 @@
 using namespace std;
 namespace fs = std::filesystem;
 int Gx = 0, Gy = 0;
+
+
 struct kord
 {
     double x, y;
 };
+
 kord mi(kord q1, kord q2, kord q3, kord q4) {
     if (q1.x > q2.x)q1.x = q2.x;
     if (q3.x > q4.x)q3.x = q4.x;
@@ -73,7 +76,13 @@ struct rgb
     unsigned char m[3] = { 255,255,255 };
     bool p = 0;
 };
-
+struct zp
+{
+    string kt,inn, out;
+    
+    vector<double> a;
+    vector<int> b;
+};
 
 
 rgb fon = { 255,0,0 };
@@ -134,8 +143,7 @@ void kadd(vector<vector<rgb>>& bm, string fn) {
 
 
 
-
-
+    
 
 
 

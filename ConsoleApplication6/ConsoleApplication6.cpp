@@ -1,9 +1,10 @@
 ﻿#include "Header.h"
 
 
+
 int main()
 {
-    cout << 333333;
+    //cout << 333333;
 #ifdef _WIN32
     txCreateWindow(1500, 900);
 #endif
@@ -12,124 +13,188 @@ int main()
     vector<vector<rgb>> m, m2, m3, m4, m5, sr, pp, pp2, ttt, cpp;
 
     //string folder = "dataset\\raw";
-    string folder_out = "dataset" PATH_SEP "raw50" PATH_SEP;
-
+    string folder_in = "dataset" PATH_SEP "raw" ;
+    string folder_out = ".." PATH_SEP "dotaset2" PATH_SEP "train";
     //vector<string> fb = get_files(folder);
 
 
 
     map<string, map<string, vector<string>>> dt;
-    ifstream inn("dataset" PATH_SEP "HAM10000_metadata.csv");
-    string s;
-    stringstream aaa;
-    getline(inn, s);
-    for (int ii = 2; ii <= 10016; ii++) {
-        getline(inn, s);
-        //if (_OUTT) cout << endl << s << endl << endl;
-        aaa.clear();
-        aaa.str(s);
-        string s1[3];
-        for (int i = 0; i < 3; i++) {
-            getline(aaa, s1[i], ',');
-
-        }
-
-        if (ii % 100 == 0)if (_OUTT) cout << ii / 100 << endl;
-        dt[s1[2]][s1[0]].push_back(s1[1]);
-        //if (_OUTT) cout << s1[2] << endl;
-    }
-    inn.close();
-    if (_OUTT) cout << 123456 << endl;
-
+    ifstream inn(".." PATH_SEP "nf.txt");
+    //string s;
+    
+    mtr(dt);
+    set<string> sl;
+    map<string, int> ssl;
     for (auto it = dt.begin(); it != dt.end(); it++) {
-        int i50 = 50;
-        //if (_OUTT) cout << it->first << endl;
-
-        vector<string> vv = get_files(folder_out + it->first);
-
-        for (string ham : vv) {
-            if (_OUTT) cout << ham << endl;
-            //int id = rand() % ham->second.size();
-            int id = 0;
-            cout << 50 - i50 << ' ' << folder_out + it->first + PATH_SEP_CHAR + ham + ".bmp" << endl;
-            of(m, (folder_out + it->first + PATH_SEP_CHAR + ham + ".bmp"), 0);
-            //ofo(m, folder_out + it->first + '\\' + ham->second[id] + ".bmp");
-            if (_OUTT) cout << m.size() << ' ' << m[0].size() << endl;
-            square(m);
-            //int x = m[0].size(), y = m.size();
-
-
-            vector<int>d = { 0,20,90,108,180,196,270,284 };
-            vector<float>dd = { 0.5,1,1.5 };
-
-
-            //string nm = "www.y4m";
-            //prh(224, 224, 10, nm);
-
-            for (float q1 : dd) {
-                m3 = m;
-                li(m3, q1);
-
-                for (int q2 : d) {
-
-
-
-                    m2 = m3;
-                    dpow(m3, m2, q2, 0);
-
-                    for (int iy = 0; iy < m2.size(); iy++) {
-                        for (int ix = 0; ix < m2[0].size(); ix++) {
-                            if (m2[iy][ix].p) {
-                                m2[iy][ix].m[0] = 0;
-                                m2[iy][ix].m[1] = 255;
-                                m2[iy][ix].m[2] = 0;
-
-                            }
-                        }
-                    }
-
-
-
-
-                    kord ll = lv(m2), lp = pn(m2);;
-                    ///pri(m3);
-                    //if (_OUTT) cout << endl << 'l' << ll.x << ' ' << ll.y << 'p';
-                    //if (_OUTT) cout << lp.x << ' ' << lp.y << endl;
-
-                    int t1 = min({ ll.x,ll.y });
-                    int t2 = max({ lp.x,lp.y });
-
-
-
-
-
-
-                    obr(m2, pp, t1, t1, t2, t2, 224, 224, 0);
-
-                    s = char('0' + int(q1)); s += char('0' + int(q1 * 10) % 10); s += '_'; s += char('0' + q2 / 100 % 10); s += char('0' + q2 / 10 % 10); s += char('0' + q2 % 10);
-                    //pri(pp);
-                    //kadd(pp, nm);
-                    //kadd(pp, nm);
-                    //kadd(pp, nm);
-                    //kadd(pp, nm);
-                    //kadd(pp, nm);
-
-                    //pri(pp);
-
-
-
-                    pri(pp);
-                    ofo(pp, "dataset" PATH_SEP "data2" + PATH_SEP_CHAR + it->first + PATH_SEP_CHAR + ham + "_" + s + ".bmp");
-
-                }
-
+        ssl[it->first] = 0;
+        ssl[it->first] = ssl.size();
+        for (auto iit = it->second.begin(); iit != it->second.end(); iit++) {
+            for (int i = 0; i < iit->second.size();i++) {
+                sl.insert(iit->second[i]);
             }
-            i50--;
-
-
-
         }
     }
+
+    int k;
+    inn >> k;
+    bool w0 = 1;
+    for (int i = 0; i < k; i++) {
+        zp a;
+        int w = 0;
+        inn >> a.kt >> a.inn >> a.out >> w;
+        if (w) {
+            a.a.resize(2);
+            inn>>a.a[0] >> a.a[1];
+        }
+        inn >> w;
+        a.b.resize(w);
+        for (int o = 0; o < w; o++) {
+            inn >> a.b[o];
+        }
+        if (sl.find(a.inn.substr(0, a.inn.length() - 4)) == sl.end()) {
+            throw std::runtime_error("no file");
+        }
+        //cout << folder_in + PATH_SEP + a.inn;
+        of_jpg(m, folder_in + PATH_SEP + a.inn, 0);
+        square(m);
+        
+        if (a.a.size()) {
+            li(m, a.a[0]);
+            dpow(m, m2, a.a[1], 0);
+        }
+        m2 = m;
+        kord ll = lv(m2), lp = pn(m2);
+        int t1 = min({ ll.x,ll.y });
+        int t2 = max({ lp.x,lp.y });
+        for (int d : a.b) {
+            pp.clear();
+            obr(m2, pp, t1, t1, t2, t2, d, d, 0);
+            string ps;
+            int d2 = d;
+            d = 0;
+            while (d2 > 0) {
+                d *= 10;
+                d += d2 % 10;
+                d2 /= 10;
+            }
+            while (d > 0) {
+                ps += '0' + d % 10;
+                d /= 10;
+            }
+            ps = ps + "x" + ps;
+            ps = folder_out + PATH_SEP + ps + PATH_SEP ;
+
+            ofstream kl;
+            if (w0) {
+                kl.open(ps + "metadata.csv");
+                kl << "file_id class\n";
+            }
+            else {
+                kl.open(ps + "metadata.csv",ios::app);
+            }
+            kl << a.out << ' ' << ssl[a.kt] << endl;;
+            kl.close();
+            cout << ps << endl;
+            ofo(pp, ps + a.out);
+        }
+        w0 = 0;
+
+
+
+
+
+    }
+
+    //for (auto it = dt.begin(); it != dt.end(); it++) {
+    //    int i50 = 50;
+    //    //if (_OUTT) cout << it->first << endl;
+
+    //    vector<string> vv = get_files(folder_out + it->first);
+
+    //    for (string ham : vv) {
+    //        if (_OUTT) cout << ham << endl;
+    //        //int id = rand() % ham->second.size();
+    //        int id = 0;
+    //        cout << 50 - i50 << ' ' << folder_out + it->first + PATH_SEP_CHAR + ham + ".bmp" << endl;
+    //        of(m, (folder_out + it->first + PATH_SEP_CHAR + ham + ".bmp"), 0);
+    //        //ofo(m, folder_out + it->first + '\\' + ham->second[id] + ".bmp");
+    //        if (_OUTT) cout << m.size() << ' ' << m[0].size() << endl;
+    //        square(m);
+    //        //int x = m[0].size(), y = m.size();
+
+
+    //        vector<int>d = { 0,20,90,108,180,196,270,284 };
+    //        vector<float>dd = { 0.5,1,1.5 };
+
+
+    //        //string nm = "www.y4m";
+    //        //prh(224, 224, 10, nm);
+
+    //        for (float q1 : dd) {
+    //            m3 = m;
+    //            li(m3, q1);
+
+    //            for (int q2 : d) {
+
+
+
+    //                m2 = m3;
+    //                dpow(m3, m2, q2, 0);
+
+    //                for (int iy = 0; iy < m2.size(); iy++) {
+    //                    for (int ix = 0; ix < m2[0].size(); ix++) {
+    //                        if (m2[iy][ix].p) {
+    //                            m2[iy][ix].m[0] = 0;
+    //                            m2[iy][ix].m[1] = 255;
+    //                            m2[iy][ix].m[2] = 0;
+
+    //                        }
+    //                    }
+    //                }
+
+
+
+
+    //                kord ll = lv(m2), lp = pn(m2);;
+    //                ///pri(m3);
+    //                //if (_OUTT) cout << endl << 'l' << ll.x << ' ' << ll.y << 'p';
+    //                //if (_OUTT) cout << lp.x << ' ' << lp.y << endl;
+
+    //                int t1 = min({ ll.x,ll.y });
+    //                int t2 = max({ lp.x,lp.y });
+
+
+
+
+
+
+    //                obr(m2, pp, t1, t1, t2, t2, 224, 224, 0);
+
+    //                s = char('0' + int(q1)); s += char('0' + int(q1 * 10) % 10); s += '_'; s += char('0' + q2 / 100 % 10); s += char('0' + q2 / 10 % 10); s += char('0' + q2 % 10);
+    //                //pri(pp);
+    //                //kadd(pp, nm);
+    //                //kadd(pp, nm);
+    //                //kadd(pp, nm);
+    //                //kadd(pp, nm);
+    //                //kadd(pp, nm);
+
+    //                //pri(pp);
+
+
+
+    //                pri(pp);
+    //                ofo(pp, "dataset" PATH_SEP "data2" + PATH_SEP_CHAR + it->first + PATH_SEP_CHAR + ham + "_" + s + ".bmp");
+
+    //            }
+
+    //        }
+    //        i50--;
+
+
+
+    //    }
+    //}
 
 
 
@@ -153,7 +218,7 @@ int main()
     }*/
 
 
-    if (_OUTT) cout << 199996 << endl;
+    //if (_OUTT) cout << 199996 << endl;
     /*for (auto it = dt.begin(); it != dt.end(); it++) {
         if (_OUTT) cout << it->first << endl;
         int i50 = 50;
