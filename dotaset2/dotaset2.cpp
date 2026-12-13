@@ -53,6 +53,9 @@ int main()
     mtr(dt);
     map <string, pair<int,int>>inp;
     int c = 0;
+    cout << "augmemt chance:   ";
+    int ch;
+    cin >> ch;
     for (auto it = dt.begin(); it != dt.end() ; it++) {
         cout << it->first << " count:   ";
         cin >> inp[it->first].first;
@@ -69,7 +72,7 @@ int main()
             
             ppp(id);
             
-            if (rand() % 3 && i/ it->second.first==0) {
+            if (rand() % 100 <ch && i/ it->second.first==0) {
                 f << it->first << ' ' << u->second[rand()%u->second.size()] + ".jpg " << id + ".bmp " << "0 2 384 456\n";
             }
             else {
