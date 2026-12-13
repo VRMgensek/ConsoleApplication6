@@ -26,7 +26,7 @@
 #include <filesystem>
 #include <sstream>
 #include <algorithm>
-#include "..\metaread.h"
+#include "..//metaread.h"
 #include <stdexcept>
 
 
