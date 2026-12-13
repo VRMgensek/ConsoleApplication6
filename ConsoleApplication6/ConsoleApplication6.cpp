@@ -97,6 +97,7 @@ int main()
             kl.close();
             cout << ps << endl;
             ofo(pp, ps + a.out);
+            pri(pp);
         }
         w0 = 0;
 
