@@ -66,7 +66,6 @@ int main()
         else {
             m2 = m;
         }
-        pri(m2);
         kord ll = lv(m2), lp = pn(m2);
         int t1 = min({ ll.x,ll.y });
         int t2 = max({ lp.x,lp.y });
@@ -100,6 +99,7 @@ int main()
             kl.close();
             ofo(pp, ps + a.out);
         }
+        pri(pp);
         w0 = 0;
 
 
