@@ -1,11 +1,17 @@
-file_id class
-0000.bmp 1
-0001.bmp 1
-0002.bmp 1
-0003.bmp 1
-0004.bmp 1
-0005.bmp 1
-0006.bmp 1
-0007.bmp 1
-0008.bmp 1
-0009.bmp 1
+kategory file_id class
+df 00000.bmp 4
+vasc 00001.bmp 7
+akiec 00002.bmp 1
+akiec 00003.bmp 1
+mel 00004.bmp 5
+akiec 00005.bmp 1
+akiec 00006.bmp 1
+akiec 00007.bmp 1
+akiec 00008.bmp 1
+nv 00009.bmp 6
+bkl 0000A.bmp 3
+akiec 0000B.bmp 1
+akiec 0000C.bmp 1
+akiec 0000D.bmp 1
+bkl 0000E.bmp 3
+mel 0000F.bmp 5

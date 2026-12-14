@@ -42,12 +42,8 @@ int main()
     for (int i = 0; i < k; i++) {
         zp a;
         int w = 0;
-        inn >> a.kt >> a.inn >> a.out >> w;
-        if (w) {
-            a.a.resize(2);
-            inn>>a.a[0] >> a.a[1];
-        }
-        inn >> w;
+        inn >> a.to >> a.kt >> a.inn >> a.out>> a.a[1]>> a.a[0]>>w;
+        
         a.b.resize(w);
         for (int o = 0; o < w; o++) {
             inn >> a.b[o];
@@ -59,8 +55,12 @@ int main()
         of_jpg(m, folder_in + PATH_SEP + a.inn, 0);
         square(m);
         
-        if (a.a.size()) {
+        if(a.a[0] != 0)
+        {
             li(m, a.a[0]);
+        }
+        if (a.a[1] != 360)
+        {
             dpow(m, m2, a.a[1], 0);
         }
         else {
@@ -90,12 +90,12 @@ int main()
             ofstream kl;
             if (w0) {
                 kl.open(ps + "metadata.csv");
-                kl << "file_id class\n";
+                kl << "kategory file_id class\n";
             }
             else {
                 kl.open(ps + "metadata.csv",ios::app);
             }
-            kl << a.out << ' ' << ssl[a.kt] << endl;;
+            kl << a.kt << ' '<< a.out << ' ' << ssl[a.kt] << endl;;
             kl.close();
             ofo(pp, ps + a.out);
         }

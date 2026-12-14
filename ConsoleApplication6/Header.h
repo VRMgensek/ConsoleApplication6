@@ -78,9 +78,9 @@ struct rgb
 };
 struct zp
 {
-    string kt,inn, out;
+    string to , kt,inn, out;
     
-    vector<double> a;
+    double a [2] = {0,1};
     vector<int> b;
 };
 
