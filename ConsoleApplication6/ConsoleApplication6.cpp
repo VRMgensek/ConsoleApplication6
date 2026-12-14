@@ -99,7 +99,7 @@ int main()
             kl.close();
             ofo(pp, ps + a.out);
         }
-        pri(pp);
+        //pri(pp);
         w0 = 0;
 
 
