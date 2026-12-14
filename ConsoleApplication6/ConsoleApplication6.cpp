@@ -95,7 +95,7 @@ int main()
             else {
                 kl.open(ps + "metadata.csv",ios::app);
             }
-            kl << a.kt << ' '<< a.out << ' ' << ssl[a.kt] << endl;;
+            kl << a.to << ' '<< a.out << ' ' << ssl[a.kt] << endl;;
             kl.close();
             ofo(pp, ps + a.out);
         }
