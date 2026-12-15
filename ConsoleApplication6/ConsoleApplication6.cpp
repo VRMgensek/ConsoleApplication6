@@ -28,14 +28,14 @@ int main()
     map<string, int> ssl;
     for (auto it = dt.begin(); it != dt.end(); it++) {
         ssl[it->first] = 0;
-        ssl[it->first] = ssl.size();
+        ssl[it->first] = ssl.size()-1;
         for (auto iit = it->second.begin(); iit != it->second.end(); iit++) {
             for (int i = 0; i < iit->second.size(); i++) {
                 sl.insert(iit->second[i]);
             }
         }
     }
-
+    set<string> ddr;
     int k;
     inn >> k;
     bool w0 = 1;
@@ -68,80 +68,30 @@ int main()
             pp.clear();
             obr(m2, pp, t1, t1, t2, t2, d, d, 0);
             string ps;
-            int d2 = d;
-            d = 0;
-            while (d2 > 0) {
-                d *= 10;
-                d += d2 % 10;
-                d2 /= 10;
-            }
-            while (d > 0) {
-                ps += '0' + d % 10;
-                d /= 10;
-            }
+            ps = to_string(d);
             ps = ps + "x" + ps;
             ps = folder_out + PATH_SEP + ps + PATH_SEP;
 
             ofstream kl;
+            if (ddr.find(ps)==ddr.end())
+            {
+                std::filesystem::create_directories(ps);
+                ddr.insert(ps);
+            }
             if (w0) {
                 kl.open(ps + "metadata.csv");
-                kl << "kategory file_id class\n";
+                kl << "kategory,file_id,class\n";
             }
             else {
                 kl.open(ps + "metadata.csv", ios::app);
             }
-            kl << a.to << ' ' << a.out << ' ' << ssl[a.kt] << endl;;
+            kl << a.to << ',' << a.out << ',' << ssl[a.kt] << endl;;
             kl.close();
             ofo(pp, ps + a.out);
             
         }
 
 
-        /*if(a.a[0] != 0)
-        {
-            li(m, a.a[0]);
-        }
-        if (a.a[1] != 360)
-        {
-            dpow(m, m2, a.a[1], 0);
-        }
-        else {
-            m2 = m;
-        }
-        kord ll = lv(m2), lp = pn(m2);
-        int t1 = min({ ll.x,ll.y });
-        int t2 = max({ lp.x,lp.y });
-        for (int d : a.b) {
-            pp.clear();
-            obr(m2, pp, t1, t1, t2, t2, d, d, 0);
-            string ps;
-            int d2 = d;
-            d = 0;
-            while (d2 > 0) {
-                d *= 10;
-                d += d2 % 10;
-                d2 /= 10;
-            }
-            while (d > 0) {
-                ps += '0' + d % 10;
-                d /= 10;
-            }
-            ps = ps + "x" + ps;
-            ps = folder_out + PATH_SEP + ps + PATH_SEP ;
-
-            ofstream kl;
-            if (w0) {
-                kl.open(ps + "metadata.csv");
-                kl << "kategory file_id class\n";
-            }
-            else {
-                kl.open(ps + "metadata.csv",ios::app);
-            }
-            kl << a.to << ' '<< a.out << ' ' << ssl[a.kt] << endl;;
-            kl.close();
-            ofo(pp, ps + a.out);
-        }*/
-        //pri(pp);
         w0 = 0;
 
 
@@ -149,6 +99,54 @@ int main()
 
 
     }
+
+
+
+    /*if(a.a[0] != 0)
+    {
+        li(m, a.a[0]);
+    }
+    if (a.a[1] != 360)
+    {
+        dpow(m, m2, a.a[1], 0);
+    }
+    else {
+        m2 = m;
+    }
+    kord ll = lv(m2), lp = pn(m2);
+    int t1 = min({ ll.x,ll.y });
+    int t2 = max({ lp.x,lp.y });
+    for (int d : a.b) {
+        pp.clear();
+        obr(m2, pp, t1, t1, t2, t2, d, d, 0);
+        string ps;
+        int d2 = d;
+        d = 0;
+        while (d2 > 0) {
+            d *= 10;
+            d += d2 % 10;
+            d2 /= 10;
+        }
+        while (d > 0) {
+            ps += '0' + d % 10;
+            d /= 10;
+        }
+        ps = ps + "x" + ps;
+        ps = folder_out + PATH_SEP + ps + PATH_SEP ;
+
+        ofstream kl;
+        if (w0) {
+            kl.open(ps + "metadata.csv");
+            kl << "kategory file_id class\n";
+        }
+        else {
+            kl.open(ps + "metadata.csv",ios::app);
+        }
+        kl << a.to << ' '<< a.out << ' ' << ssl[a.kt] << endl;;
+        kl.close();
+        ofo(pp, ps + a.out);
+    }*/
+    //pri(pp);
 
     //for (auto it = dt.begin(); it != dt.end(); it++) {
     //    int i50 = 50;
