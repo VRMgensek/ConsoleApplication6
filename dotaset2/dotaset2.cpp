@@ -26,7 +26,7 @@
 #include <filesystem>
 #include <sstream>
 #include <algorithm>
-
+using namespace std;
 
 void ppp(string& s) {
     int i = s.length() - 1;
@@ -51,6 +51,7 @@ struct aa
 {
     double y;
     double pwo;
+    bool otr;
 };
 
 struct augi
@@ -97,126 +98,143 @@ int main()
     map<string, map<string, vector<string>>> dt;
     vector<augi> test, obuc;
     mtr(dt);
-    map <string, pair<int,int>>inp;
+    map <string, pair<int, int>>inp;
     int c = 0;
     //cout << "augmemt chance:   ";
-    int ch=0;
+    int ch = 0;
     //cin >> ch;
-    dataset dd;
+    dataset dd, ddt;
     dd.a.resize(dt.size());
+    ddt.a.resize(dt.size()); 
+
     int i = 0;
     for (auto it = dt.begin(); it != dt.end(); it++) {
         cout << it->first << " count:   ";
         dd.a[i].s = it->first;
-        cin >> dd.a[i].sz;
+        ddt.a[i].s = it->first;
+        std::cin >> dd.a[i].sz;
         c += dd.a[i].sz;
+
+        int ll = it->second.size() / 5;
+        if (dd.a[i].sz / 5 > ll) {
+            ddt.a[i].sz = ll;
+            dd.a[i].sz = dd.a[i].sz - ll;
+        }
+        else {
+            ll = dd.a[i].sz;
+            dd.a[i].sz *= 0.8;
+            ddt.a[i].sz = ll - dd.a[i].sz;
+        }
+
         dd.a[i].a.resize(it->second.size());
-        double hg = it->second.size() / (double)(dd.a[i].sz+10);
+        int ds1 = 0, ds2 = 0;
 
-        int ii = 0;
         for (auto p = it->second.begin(); p != it->second.end(); p++) {
-            for (int k = 0; k < p->second.size(); k++) {
-                dd.a[i].a[ii].nm.push_back(p->second[k]);
-
-            }
-            ii++;
-
+            dd.a[i].a[ds2].nm = p->second;
+            ds2++;
         }
-        ii = 0;
-        for (auto p = it->second.begin(); p != it->second.end(); p++) {
-
-
-            aug gg;
-            for (int f = 0; f < 16; f++) {
-                aa lk;
-                lk.pwo = (328 + 86 * f + rand() % 31);
-                for (double f = 0.85; f < 1.15001; ) {
-                    lk.y = f;
-                    gg.a.push_back(lk);
-                    f += (rand() % 25000) / 1000000.0;
-                }
-                lk.pwo = (328 + 86 * f - 10 - rand() % 21);
-                for (double f = 0.85; f < 1.15001; ) {
-                    lk.y = f;
-                    gg.a.push_back(lk);
-                    f += (rand() % 25000) / 1000000.0;
-                }
-
-            }
-            dd.a[i].a[ii].au = gg;
-            ii++;
-        }
-        ii = 0;
-
-
-        double tt = 0;
-        for (double t2 = 1; t2 < dd.a[i].sz + 10; t2++) {
+        while (ds1 < ddt.a[i].sz && dd.a[i].a.size() > 1) {
             int ra = rand() % dd.a[i].a.size();
-            while (tt < it->second.size() *t2 /(dd.a[i].sz + 10)) {
-                if (dd.a[i].a[ra].au.a.size() == 0)cout << "no objects "<< dd.a[i].a.size();
+            ddt.a[i].a.push_back(dd.a[i].a[ra]);
+            dd.a[i].a.erase(dd.a[i].a.begin() + ra);
+            ds1++;
+        }
+        while (dd.a[i].a.size() > dd.a[i].sz) {
+            int ra = rand() % dd.a[i].a.size();
+            dd.a[i].a.erase(dd.a[i].a.begin() + ra);
+        }
+
+        i++; 
+    }
+
+    {
+        aug gg;
+        for (int f = 0; f < 360; f += 90) {
+            aa lk;
+            lk.pwo = (f);
+            for (double ff = 0.95; ff >= 0.85; ff -= 0.025) {
+                lk.y = ff;
+                lk.otr = 0;
+                gg.a.push_back(lk);
+                lk.otr = 1;
+                gg.a.push_back(lk);
+            }
+            lk.pwo = (f);
+            for (double ff = 1.025; ff <= 1.15; ff += 0.025) {
+                lk.y = ff;
+                lk.otr = 0;
+                gg.a.push_back(lk);
+                lk.otr = 1;
+                gg.a.push_back(lk);
+            }
+        }
+        for (int m = 0; m < dd.a.size(); m++) {
+            for (int m2 = 0; m2 < dd.a[m].a.size(); m2++) {
+                dd.a[m].a[m2].au = gg;
+            }
+        }
+    }
+
+    for (int i = 0; i < dd.a.size(); i++) {
+        vector<augi> a2;
+
+        for (int ii = 0; ii < dd.a[i].a.size() && a2.size() < dd.a[i].sz; ii++) {
+            augi auu;
+            auu.kt = dd.a[i].s;
+            auu.s = dd.a[i].a[ii].nm[rand() % dd.a[i].a[ii].nm.size()];
+            auu.a.otr = 0;
+            auu.a.pwo = 0;
+            auu.a.y = 1;
+            a2.push_back(auu);
+        }
+
+        bool has_augs = true;
+        while (a2.size() < dd.a[i].sz && has_augs) {
+            has_augs = false;
+            for (int ii = 0; ii < dd.a[i].a.size() && a2.size() < dd.a[i].sz; ii++) {
+                if (dd.a[i].a[ii].au.a.empty()) continue; 
+
+                has_augs = true;
+                int ra = rand() % dd.a[i].a[ii].au.a.size();
                 augi auu;
                 auu.kt = dd.a[i].s;
+                auu.s = dd.a[i].a[ii].nm[rand() % dd.a[i].a[ii].nm.size()];
 
-                int hj = rand() % dd.a[i].a[ra].nm.size();
-
-
-                auu.s = dd.a[i].a[ra].nm[hj % dd.a[i].a[ra].nm.size()];
-                hj = (hj + 1) % dd.a[i].a[ra].nm.size();
-   
-
-                int ty = rand() % dd.a[i].a[ra].au.a.size();
-                auu.a = dd.a[i].a[ra].au.a[ty];
-                
-                dd.a[i].a[ra].au.a.erase(dd.a[i].a[ra].au.a.begin() + ty);
-                
-                dd.a[i].au.push_back(auu);
-                tt += hg;
-
+                auu.a = dd.a[i].a[ii].au.a[ra];
+                a2.push_back(auu);
+                dd.a[i].a[ii].au.a.erase(dd.a[i].a[ii].au.a.begin() + ra);
             }
         }
 
-
-
-        ii++;
-        for (int t = 0; t < dd.a[i].au.size(); t++) {
-            augi auu = dd.a[i].au[t];
-            int ri = rand() % dd.a[i].au.size();
-            dd.a[i].au[t] = dd.a[i].au[ri];
-            dd.a[i].au[ri] = auu;
+        if (a2.size() != dd.a[i].sz) {
+            cout << "no objects for " << dd.a[i].s << ": got " << a2.size() << " of " << dd.a[i].sz << endl;
         }
-        while (dd.a[i].au.size() > dd.a[i].sz) {
-            dd.a[i].au.pop_back();
+        while (a2.size() > 0) {
+            obuc.push_back(a2.back());
+            a2.pop_back();
         }
+    }
 
-        for (int t = 0; t < dd.a[i].sz; t++) {
-            int ra = rand() % dd.a[i].au.size();
-            if (t < dd.a[i].sz * dd.os) {
-                obuc.push_back(dd.a[i].au[ra]);
-                dd.a[i].au.erase(dd.a[i].au.begin() + ra);
-            }
-            else {
-                test.push_back(dd.a[i].au[ra]);
-                dd.a[i].au.erase(dd.a[i].au.begin() + ra);
-            }
+    for (int i = 0; i < ddt.a.size(); i++) {
+        for (int ii = 0; ii < ddt.a[i].a.size(); ii++) {
+            augi auu;
+            auu.kt = ddt.a[i].s;
+            auu.s = ddt.a[i].a[ii].nm[rand() % ddt.a[i].a[ii].nm.size()];
+            auu.a.otr = 0;
+            auu.a.pwo = 0;
+            auu.a.y = 1;
+            test.push_back(auu);
         }
-
-
-        i++;
+    }
+    for (int i = 0; i < obuc.size(); i++) {
+        augi auu = obuc[i];
+        int ra = rand()% obuc.size();
+        obuc[i]= obuc[ra];
+        obuc[ra] = auu;
     }
 
 
-    for (int t = 0; t < test.size(); t++) {
-        int ra = rand() % test.size();
-        augi gi = test[ra];
-        test[ra] = test[t];
-        test[t] = test[ra];
-    }
-    for (int t = 0; t < obuc.size(); t++) {
-        int ra = rand() % obuc.size();
-        augi gi = obuc[ra];
-        obuc[ra] = obuc[t];
-        obuc[t] = obuc[ra];
-    }
+
 
 
     cout << "size:   ";
@@ -246,11 +264,11 @@ int main()
     string id = "FFFFF";
     for (augi t: test) {
         ppp(id);
-        f << "test " << t.kt <<' ' << t.s + ".jpg " << id + ".bmp " << t.a.pwo << ' ' << t.a.y << ' ' << g.size() << ot << endl;
+        f << "test " << t.kt <<' ' << t.s + ".jpg " << id + ".bmp " << t.a.pwo << ' ' << t.a.y << ' ' << t.a.otr << ' ' << g.size() << ot << endl;
     }
     for (augi t : obuc) {
         ppp(id);
-        f << "ob " << t.kt << ' ' << t.s + ".jpg " << id + ".bmp " << t.a.pwo << ' ' << t.a.y << ' ' << g.size() << ot << endl;
+        f << "ob " << t.kt << ' ' << t.s + ".jpg " << id + ".bmp " << t.a.pwo << ' ' << t.a.y << ' ' << t.a.otr << ' ' << g.size() << ot << endl;
     }
 
     f.close();

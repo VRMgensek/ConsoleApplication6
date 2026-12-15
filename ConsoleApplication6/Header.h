@@ -80,7 +80,7 @@ struct zp
 {
     string to , kt,inn, out;
     
-    double a [2] = {0,1};
+    double a [3] = {0,1,0};
     vector<int> b;
 };
 
@@ -338,17 +338,35 @@ void square(vector<vector<rgb>>& bm) {
     vector<vector<rgb>> a(l, vector<rgb>(l, fof));
     if (bm.size() < l) {
         for (int y = 0; y < bm.size(); y++) {
-            for (int x = 0; x < bm[0].size(); x++) {
-                a[ot + y][x] = bm[y][x];
-                a[ot + y][x].p = 0;
-            }
+            a[ot + y] = bm[y];
         }
+        int m = 1;
+        while (ot - m >= 0  || ot + bm.size() - 1 + m < a.size()) {
+            if (ot - m >= 0) {
+                a[ot - m] = a[ot + m];
+            }
+            if (ot + bm.size() - 1 + m < a.size()) {
+                a[ot + bm.size() - 1 + m] = a[ot + bm.size() - 1 - m];
+            }
+            m++;
+        }
+
     }
     else {
         for (int y = 0; y < bm.size(); y++) {
             for (int x = 0; x < bm[0].size(); x++) {
                 a[y][ot + x] = bm[y][x];
                 a[y][ot + x].p = 0;
+            }
+            int m = 1;
+            while (ot - m >= 0 || ot + bm[0].size() - 1 + m < a[y].size()) {
+                if (ot - m >= 0) {
+                    a[y][ot - m] = a[y][ot + m];
+                }
+                if (ot + bm[0].size() - 1 + m < a[y].size()) {
+                    a[y][ot + bm[0].size() - 1 + m] = a[y][ot + bm[0].size() - 1 - m];
+                }
+                m++;
             }
         }
     }
@@ -548,6 +566,140 @@ void li(vector<vector<rgb>>& bm, double l, bool no_limit = 0) {
         }
     }
 }
+void p388(const vector<vector<rgb>>& bm, vector<vector<rgb>>& u,int p , double l , bool otr) {
+    p /= 90;
+    p %= 4;
+    u.resize(bm.size(), vector<rgb>(bm.size()));
+    int m = bm.size() - 1;
+    int xo, yo;
+    int xop, yop, xopg, yopg;
+
+    if (otr == 0) {
+        if (p == 0) {
+            xo = 0;
+            yo = 0;
+
+            xop = 1;
+            yop = 0;
+
+            xopg = 0;
+            yopg = 1;
+        }
+        else if (p == 1) {
+            xo = m;
+            yo = 0;
+
+            xop = 0;
+            yop = 1;
+
+            xopg = -1;
+            yopg = 0;
+        }
+        else if (p == 2) {
+            xo = m;
+            yo = m;
+
+            xop = -1;
+            yop = 0;
+
+            xopg = 0;
+            yopg = -1;
+        }
+        else {
+            xo = 0;
+            yo = m;
+
+            xop = 0;
+            yop = -1;
+
+            xopg = 1;
+            yopg = 0;
+        }
+    }
+    else {
+        if (p == 0) {
+            xo = m;
+            yo = 0;
+
+            xop = -1;
+            yop = 0;
+
+            xopg = 0;
+            yopg = 1;
+        }
+        else if (p == 1) {
+            xo = m;
+            yo = m;
+
+            xop = 0;
+            yop = -1;
+
+            xopg = -1;
+            yopg = 0;
+        }
+        else if (p == 2) {
+            xo = 0;
+            yo = m;
+
+            xop = 1;
+            yop = 0;
+
+            xopg = 0;
+            yopg = -1;
+        }
+        else {
+            xo = 0;
+            yo = 0;
+
+            xop = 0;
+            yop = 1;
+
+            xopg = 1;
+            yopg = 0;
+        }
+    }
+    
+    
+
+    if (l > 1) {
+        for (int y = 0; y <= m; y++) {
+            int xo0 = xo, yo0 = yo;
+            for (int x = 0; x <= m; x++) {
+                for (int i = 0; i < 3; i++)
+                {
+                    u[yo0][xo0].m[i] = 255 - (255 - bm[y][x].m[i]) / l;
+                }
+
+                xo0 += xop;
+                yo0 += yop;
+            }
+            xo += xopg;
+            yo += yopg;
+        }
+    }
+    else {
+        for (int y = 0; y <= m; y++) {
+            int xo0 = xo, yo0 = yo;
+            for (int x = 0; x <= m; x++) {
+                for (int i = 0; i < 3; i++)
+                {
+                    u[yo0][xo0].m[i] = bm[y][x].m[i] * l;
+                }
+
+                xo0 += xop;
+                yo0 += yop;
+            }
+            xo += xopg;
+            yo += yopg;
+        }
+    }
+
+
+}
+
+
+
+
 void ofo(vector<vector<rgb>>& bm, string fn) {
     if (bm.empty() || bm[0].empty()) return;
 
