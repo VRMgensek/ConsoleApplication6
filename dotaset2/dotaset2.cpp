@@ -86,7 +86,7 @@ struct grup
 
 struct dataset
 {
-    double os = 0.8;
+    double os = 0.8,ts=0.2;
     vector<grup> a;
 };
 
@@ -94,7 +94,13 @@ struct dataset
 
 int main()
 {
-    srand(time(0));
+
+    unsigned int seed = 846826662u;
+    int k5 = 0;
+    cout << "variant (1-5)   ";
+    cin >> k5;
+    k5--;
+    srand(seed);
     map<string, map<string, vector<string>>> dt;
     vector<augi> test, obuc;
     mtr(dt);
@@ -115,16 +121,17 @@ int main()
         std::cin >> dd.a[i].sz;
         c += dd.a[i].sz;
 
-        int ll = it->second.size() / 5;
-        if (dd.a[i].sz / 5 > ll) {
-            ddt.a[i].sz = ll;
+        int ll = it->second.size() * dd.ts + (bool)(0.01<abs(it->second.size() * dd.ts -(int)(it->second.size() * dd.ts)));
+        if (dd.a[i].sz * dd.ts > ll) {
             dd.a[i].sz = dd.a[i].sz - ll;
+            ddt.a[i].sz = ll;
+
         }
-        else {
-            ll = dd.a[i].sz;
-            dd.a[i].sz *= 0.8;
-            ddt.a[i].sz = ll - dd.a[i].sz;
+        else { 
+            ddt.a[i].sz = dd.a[i].sz * dd.ts;
+            dd.a[i].sz *= dd.os;
         }
+
 
         dd.a[i].a.resize(it->second.size());
         int ds1 = 0, ds2 = 0;
@@ -133,20 +140,40 @@ int main()
             dd.a[i].a[ds2].nm = p->second;
             ds2++;
         }
-        while (ds1 < ddt.a[i].sz && dd.a[i].a.size() > 1) {
-            int ra = rand() % dd.a[i].a.size();
-            ddt.a[i].a.push_back(dd.a[i].a[ra]);
-            dd.a[i].a.erase(dd.a[i].a.begin() + ra);
-            ds1++;
+
+
+        vector<int> re(dd.a[i].a.size()),r2;
+        for (int e = 0; e < dd.a[i].a.size(); e++) {
+            re[e] = e;
         }
+        for (int e = 0; e < dd.a[i].a.size(); e++) {
+            int ra = rand()% dd.a[i].a.size();
+            int rr = re[ra];
+            re[ra] = re[e];
+            re[e] = rr;
+        }
+        for (int e = 0,ee = ddt.a[i].sz * k5; e < ddt.a[i].sz; e++,ee++) {
+            ee %= dd.a[i].a.size();
+            r2.push_back(re[ee]);
+        }
+        for (int e = 0; e+1 < r2.size(); e++) {
+            for (int ee = e+1; ee < r2.size(); ee++) {
+                if (r2[e] < r2[ee])r2[ee]--;
+            }
+        }
+
+        for (int h = 0; h < r2.size(); h++) {
+            ddt.a[i].a.push_back(dd.a[i].a[r2[h]]);
+            dd.a[i].a.erase(dd.a[i].a.begin() + r2[h]);
+        }
+
         while (dd.a[i].a.size() > dd.a[i].sz) {
             int ra = rand() % dd.a[i].a.size();
             dd.a[i].a.erase(dd.a[i].a.begin() + ra);
         }
-
         i++; 
     }
-
+    srand(seed);
     {
         aug gg;
         for (int f = 0; f < 360; f += 90) {
@@ -272,8 +299,36 @@ int main()
     }
 
     f.close();
-
-   
+//
+//const int gg = 2235;
+//ifstream kk(".." PATH_SEP "nf.txt");
+//string l[gg];
+//string hh;
+//for (int i = 0; i < gg; i++) {
+//    kk >> hh >> l[i] >> hh;
+//}
+//ofstream jj("1.txt");
+//for (auto it = dt.begin(); it != dt.end(); it++) {
+//    jj << it->first << ' ' << it->second.size() << endl;
+//    int m = 0;
+//    for (auto i = it->second.begin(); i != it->second.end(); i++) {
+//        jj << i->first << ' ';
+//        int j = 0;
+//        for (int ii = 0; ii < i->second.size(); ii++) {
+//            //jj << i->second[ii] << ' ';
+//
+//            for (int t = 0; t < gg; t++) {
+//
+//                if (l[t] == i->second[ii] + ".jpg")j++;
+//            }
+//        }
+//        jj << j << endl;
+//        m += j;
+//    }
+//    cout << m << endl;
+//}
+//jj.close();
+//kk.close();
     
 }
 

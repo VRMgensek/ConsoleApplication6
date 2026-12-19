@@ -32,7 +32,7 @@ struct aa
 int main()
 {
     ifstream k(".." PATH_SEP "nf.txt");
-    srand(time(0));
+    unsigned int g = 0;
     int n;
     k >> n;
     vector<aa> a(n);
@@ -42,15 +42,20 @@ int main()
         for (int h = 0; h < a[i].n; h++) {
             k >> a[i].rx[h];
         }
-        if (a[i].s[0]=="ob")
-        {
-            a[i].d[0] = 90 * (rand() % 4);
-            a[i].d[1] = (85000 + rand() % 30001) / 100000.0;
-            a[i].d[2] = rand() % 2;            
-        }
+        g += (unsigned int)(a[i].d[0] * 58832) + (unsigned int)(a[i].d[1] * 93002) + (unsigned int)(a[i].d[2] * 18842);
+        
     }
     
     k.close();
+    srand(g);
+    for (int i = 0; i < n; i++) {
+        if (a[i].s[0] == "ob")
+        {
+            a[i].d[0] = 90 * (rand() % 4);
+            a[i].d[1] = (85000 + rand() % 30001) / 100000.0;
+            a[i].d[2] = rand() % 2;
+        }
+    }
 
     ofstream f(".." PATH_SEP "nf.txt");
     f << n << endl;
