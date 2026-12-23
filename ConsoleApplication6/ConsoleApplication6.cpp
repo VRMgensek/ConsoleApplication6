@@ -4,24 +4,24 @@
 
 int main()
 {
-    //cout << 333333;
 #ifdef _WIN32
     txCreateWindow(1500, 900);
 #endif
 
+    int epox;
+    cin >> epox;
+    epox++;
+
+    string llp = epox % 2 ? "" : "0";
 
     vector<vector<rgb>> m, m2, m3, m4, m5, sr, pp, pp2, ttt, cpp;
 
-    //string folder = "dataset\\raw";
     string folder_in = "dataset" PATH_SEP "raw";
     string folder_out = ".." PATH_SEP "dotaset2" PATH_SEP "train";
-    //vector<string> fb = get_files(folder);
-
 
 
     map<string, map<string, vector<string>>> dt;
     ifstream inn(".." PATH_SEP "nf.txt");
-    //string s;
 
     mtr(dt);
     set<string> sl;
@@ -38,12 +38,18 @@ int main()
     set<string> ddr;
     int k;
     inn >> k;
-    bool w0 = 1;
+
+    string mtd = "kategory,file_id,class\n";
+
+    zp a;
+
+    map<int, string> pt;
+
     for (int i = 0; i < k; i++) {
-        zp a;
+        
         int w = 0;
         inn >> a.to >> a.kt >> a.inn >> a.out >> a.a[0] >> a.a[1] >> a.a[2] >> w;
-
+       
         a.b.resize(w);
         for (int o = 0; o < w; o++) {
             inn >> a.b[o];
@@ -51,54 +57,79 @@ int main()
         if (sl.find(a.inn.substr(0, a.inn.length() - 4)) == sl.end()) {
             throw std::runtime_error("no file");
         }
-        //cout << folder_in + PATH_SEP + a.inn;
-        of_jpg(m, folder_in + PATH_SEP + a.inn, 0);
-        square(m);
-        if (a.to == "ob")
+
+        bool ww = 0;
+
+        kord ll, lp;
+        int t1, t2;
+        if (a.to[0] == 'o')
         {
+            of_jpg(m, folder_in + PATH_SEP + a.inn, 0);
+            square(m);
             p388(m, m2, a.a[0], a.a[1], a.a[2]);
+            ll = lv(m2);
+            lp = pn(m2);
+            t1 = min({ ll.x,ll.y });
+            t2 = max({ lp.x,lp.y });
+            ww = 1;
+            mtd += a.to + "," + llp + a.out + "," + to_string(ssl[a.kt]) + "\n";
+        }
+        else if (epox == 1){
+            of_jpg(m2, folder_in + PATH_SEP + a.inn, 0);
+            square(m2);
+            ll = lv(m2);
+            lp = pn(m2);
+            t1 = min({ ll.x,ll.y });
+            t2 = max({ lp.x,lp.y });
+            ww = 1;
+
+            mtd += a.to + "," + a.out + "," + to_string(ssl[a.kt]) + "\n";
         }
         else {
-            m2 = m;
+            mtd += a.to + "," + a.out + "," + to_string(ssl[a.kt]) + "\n";
         }
-        kord ll = lv(m2), lp = pn(m2);
-        int t1 = min({ ll.x,ll.y });
-        int t2 = max({ lp.x,lp.y });
+
+
         for (int d : a.b) {
-            pp.clear();
-            obr(m2, pp, t1, t1, t2, t2, d, d, 0);
-            string ps;
-            ps = to_string(d);
-            ps = ps + "x" + ps;
-            ps = folder_out + PATH_SEP + ps + PATH_SEP;
-
-            ofstream kl;
-            if (ddr.find(ps)==ddr.end())
+            if (!i) {
+                string ps;
+                ps = to_string(d);
+                ps = ps + "x" + ps;
+                ps = folder_out + PATH_SEP + ps + PATH_SEP;
+                pt[d] = ps;
+            }
+            if (ww)
             {
-                std::filesystem::create_directories(ps);
-                ddr.insert(ps);
+                pp.clear();
+                obr(m2, pp, t1, t1, t2, t2, d, d, 0);
+
+                if (ddr.find(pt[d]) == ddr.end())
+                {
+                    std::filesystem::create_directories(pt[d]);
+                    ddr.insert(pt[d]);
+                }
+                ofo(pp, pt[d] + llp + a.out);
             }
-            if (w0) {
-                kl.open(ps + "metadata.csv");
-                kl << "kategory,file_id,class\n";
-            }
-            else {
-                kl.open(ps + "metadata.csv", ios::app);
-            }
-            kl << a.to << ',' << a.out << ',' << ssl[a.kt] << endl;;
-            kl.close();
-            ofo(pp, ps + a.out);
-            
         }
-
-
-        w0 = 0;
-
-
-
-
-
+        
+        
     }
+    string mtn = to_string(epox) + "metadata.csv";
+
+    for (int d : a.b) {
+        pp.clear();
+        string ps;
+        ps = to_string(d);
+        ps = ps + "x" + ps;
+        ps = folder_out + PATH_SEP + ps + PATH_SEP;
+
+        ofstream kl(ps + mtn);
+        kl << mtd;
+        kl.close();
+    }
+
+
+
 
 
 
