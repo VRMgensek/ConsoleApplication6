@@ -44,17 +44,10 @@ int main()
     zp a;
 
     map<int, string> pt;
-    int gpp = -1;
     if (epox == 1) {
         cout << "ConsoleApplication6.cpp run\n";
     }
     for (int i = 0; i < k; i++) {
-        if (epox == 1) {
-            if (i * 100 / (k - 1) != gpp) {
-                gpp = i * 100 / (k - 1);
-                cout << gpp << "%\n";
-            }
-        }
         int w = 0;
         inn >> a.to >> a.kt >> a.inn >> a.out >> a.a[0] >> a.a[1] >> a.a[2] >> w;
        
